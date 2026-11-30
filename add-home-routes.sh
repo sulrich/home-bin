@@ -9,6 +9,8 @@ zenith() {
   sudo route add -net 10.10.0.0/24 10.0.0.1
   sudo route add -net 10.10.1.0/24 10.0.0.1
   sudo route add -net 10.10.2.0/24 10.0.0.1
+  # local iot segments
+  sudo route add -net 10.0.2.0/24 10.10.0.1
 }
 
 
@@ -17,6 +19,8 @@ duluth() {
   sudo route add -net 10.0.0.0/24 10.10.0.1
   sudo route add -net 10.0.1.0/24 10.10.0.1
   sudo route add -net 10.0.2.0/24 10.10.0.1
+  # local iot segments
+  sudo route add -net 10.10.2.0/24 10.0.0.1
 }
 
 help() {
@@ -42,4 +46,3 @@ esac
 
 # keep this - it lets you run the various functions in this script
 #"$@"
-
