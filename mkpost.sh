@@ -67,21 +67,21 @@ done
 if [ "${ARG_TYPE}" == "til" ]
 then
   TEMPLATE="${HUGO_DIR}/templates/markdown/blog-til.md"
-  PAGE_DIR="til"
+  PAGE_DIR="til/${YEAR}"
 elif [ "${ARG_TYPE}" == "link" ]
 then
   TEMPLATE="${HUGO_DIR}/templates/markdown/blog-links.md"
-  PAGE_DIR="links"
+  PAGE_DIR="links/${YEAR}"
   DATELINK=$(date +"%d-%b-%Y")
 elif [ "${ARG_TYPE}" == "bundle" ]
 then
   echo "page bundle"
   TEMPLATE="${HUGO_DIR}/templates/markdown/blog-post.md"
-  PAGE_DIR="posts/${DATESTAMP}"
+  PAGE_DIR="posts//${YEAR}/${DATESTAMP}"
   echo "${PAGE_DIR}"
 else
   TEMPLATE="${HUGO_DIR}/templates/markdown/blog-post.md"
-  PAGE_DIR="posts"
+  PAGE_DIR="posts/${YEAR}"
 fi
 
 # get the post title with timeout
